@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLLEYBALL TRACKER｜排球訓練管理系統</title>
+<style>
+:root{--bg:#071426;--panel:#0e213b;--panel2:#122b4a;--line:#244467;--blue:#39a8ff;--cyan:#55e0ef;--text:#edf6ff;--muted:#9ab0c9;--green:#42d6a4;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12345a 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans TC",Arial,sans-serif;min-height:100vh}
+header{padding:22px max(20px,calc((100% - 1180px)/2));border-bottom:1px solid #1c3857;background:#08182bdc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#06172a;font-size:23px;font-weight:900;box-shadow:0 5px 25px #39a8ff55}
+.brand h1{font-size:18px;letter-spacing:1.5px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:8px 0 24px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:700}.hero h2{font-size:clamp(25px,4vw,36px);margin:8px 0}.hero p{color:var(--muted);margin:0;line-height:1.6}.date-pill{border:1px solid var(--line);padding:10px 14px;border-radius:30px;color:var(--cyan);font-size:13px;white-space:nowrap}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{border:1px solid var(--line);background:#0b1d33;color:var(--muted);padding:10px 16px;border-radius:10px;cursor:pointer;font-size:14px}.tab.active,.tab:hover{background:#12365a;color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card{background:linear-gradient(145deg,#102744,#0b1d34);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 30px #0002}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:30px;font-weight:800;margin:10px 0 4px}.stat-note{font-size:12px;color:var(--cyan)}.section-title{font-size:17px;margin:0 0 15px}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:linear-gradient(145deg,#102744,#0b1d34);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.muted{color:var(--muted)}.chart-wrap{height:230px;position:relative}.chart-wrap canvas{width:100%;height:100%}.bars{display:grid;gap:15px}.bar-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.track{height:9px;background:#1b3552;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.view{display:none}.view.active{display:block}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;color:#b8cbe0}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #294969;border-radius:10px;background:#081a2e;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #39a8ff20}select option{background:#0b1d33}.btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(100deg,#2389e5,#31c7df);color:#04172a;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.1)}.btn.secondary{background:#183a5d;color:#dceeff;border:1px solid #31577c}.btn.danger{background:#482536;color:#ffc2ca;border:1px solid #77384b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #1d3958;font-size:13px}th{color:var(--muted);font-weight:600}td{color:#e3effb}.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#123b5d;color:#7ddfff;font-size:11px}.empty{text-align:center;color:var(--muted);padding:28px}.subhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.hint{font-size:12px;color:var(--muted);line-height:1.7}.footer{text-align:center;color:#6f89a5;font-size:12px;margin-top:32px}.notice{padding:12px 14px;border:1px solid #2b5878;background:#0b2943;border-radius:10px;color:#bfeaff;font-size:13px;margin-bottom:16px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.date-pill{white-space:normal}}
+@media(max-width:520px){.wrap{padding:20px 13px 45px}.grid{gap:9px}.card{padding:14px}.stat-value{font-size:25px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}.brand h1{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">V</div><div><h1>VOLLEYBALL TRACKER</h1><p>TRAINING · PERFORMANCE · PROGRESS</p></div></div></header>
+<main class="wrap">
+  <section class="hero"><div><div class="eyebrow">SPORTS PERFORMANCE DASHBOARD</div><h2>排球訓練管理系統</h2><p>記錄每一次練習，讓每一分進步都看得見。</p></div><div class="date-pill" id="today"></div></section>
+  <nav>
+    <button class="tab active" data-tab="dashboard">總覽儀表板</button>
+    <button class="tab" data-tab="record">新增訓練</button>
+    <button class="tab" data-tab="players">球員管理</button>
+    <button class="tab" data-tab="history">歷史紀錄</button>
+    <button class="tab" data-tab="analysis">成績分析</button>
+  </nav>
+
+  <section class="view active" id="dashboard">
+    <div class="grid">
+      <div class="card"><div class="stat-label">訓練紀錄總數</div><div class="stat-value" id="statRecords">0</div><div class="stat-note">筆訓練資料</div></div>
+      <div class="card"><div class="stat-label">球員人數</div><div class="stat-value" id="statPlayers">0</div><div class="stat-note">位已建立球員</div></div>
+      <div class="card"><div class="stat-label">平均表現分數</div><div class="stat-value" id="statAverage">—</div><div class="stat-note">以 100 分為滿分</div></div>
+      <div class="card"><div class="stat-label">本月訓練次數</div><div class="stat-value" id="statMonth">0</div><div class="stat-note">依訓練日期統計</div></div>
+    </div>
+    <div class="two">
+      <div class="panel"><div class="subhead"><h3 class="section-title">近期訓練表現</h3><span class="tag">最近 7 筆</span></div><div class="chart-wrap"><canvas id="recentChart"></canvas></div></div>
+      <div class="panel"><h3 class="section-title">各項技術平均分數</h3><div id="skillBars" class="bars"><div class="empty">新增訓練紀錄後，這裡會顯示統計。</div></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3 class="section-title">最近新增的紀錄</h3><div id="recentTable" class="table-wrap"></div></div>
+  </section>
+
+  <section class="view" id="record">
+    <div class="panel"><h3 class="section-title">新增訓練紀錄</h3><div class="notice">請為每位球員輸入本次練習的技術分數（0–100 分）。分數可依自己的觀察或練習測驗結果填寫。</div>
+      <form id="recordForm"><div class="form-grid">
+        <div class="field"><label for="recordDate">訓練日期</label><input id="recordDate" type="date" required></div>
+        <div class="field"><label for="recordPlayer">球員</label><select id="recordPlayer" required><option value="">請先新增球員</option></select></div>
+        <div class="field"><label for="skill">訓練項目</label><select id="skill"><option>發球</option><option>接球</option><option>攻擊</option><option>舉球</option><option>攔網</option><option>體能</option></select></div>
+        <div class="field"><label for="score">本次表現分數（0–100）</label><input id="score" type="number" min="0" max="100" placeholder="例如：85" required></div>
+        <div class="field full"><label for="memo">訓練內容／備註</label><textarea id="memo" rows="3" placeholder="例如：練習跳發球、改善接發球站位……"></textarea></div>
+      </div><div class="actions"><button class="btn" type="submit">儲存訓練紀錄</button><button class="btn secondary" type="reset">清除欄位</button></div></form>
+    </div>
+  </section>
+
+  <section class="view" id="players">
+    <div class="panel"><h3 class="section-title">新增球員</h3><form id="playerForm"><div class="form-grid">
+      <div class="field"><label for="playerName">球員姓名</label><input id="playerName" maxlength="30" placeholder="輸入姓名" required></div>
+      <div class="field"><label for="position">場上位置</label><select id="position"><option>舉球員</option><option>主攻手</option><option>副攻手</option><option>自由球員</option><option>接應</option><option>其他</option></select></div>
+    </div><div class="actions"><button class="btn" type="submit">新增球員</button></div></form></div>
+    <div class="panel" style="margin-top:16px"><div class="subhead"><h3 class="section-title">球員名單</h3><span class="tag" id="playerCount">0 位球員</span></div><div id="playerTable" class="table-wrap"></div></div>
+  </section>
+
+  <section class="view" id="history">
+    <div class="panel"><div class="subhead"><h3 class="section-title">所有訓練紀錄</h3><button class="btn secondary" id="exportBtn">匯出 CSV</button></div><div id="historyTable" class="table-wrap"></div><p class="hint">CSV 可使用 Excel 或 Google 試算表開啟。</p></div>
+  </section>
+
+  <section class="view" id="analysis">
+    <div class="grid">
+      <div class="card"><div class="stat-label">發球平均</div><div class="stat-value" id="avgServe">—</div></div>
+      <div class="card"><div class="stat-label">接球平均</div><div class="stat-value" id="avgReceive">—</div></div>
+      <div class="card"><div class="stat-label">攻擊平均</div><div class="stat-value" id="avgAttack">—</div></div>
+      <div class="card"><div class="stat-label">舉球平均</div><div class="stat-value" id="avgSet">—</div></div>
+    </div>
+    <div class="panel"><h3 class="section-title">技術項目表現比較</h3><div id="analysisBars" class="bars"></div><p class="hint" style="margin-top:18px">分析方式：將各項目所有紀錄的分數加總，再除以該項目的紀錄筆數。沒有資料的項目會顯示「尚無資料」。</p></div>
+  </section>
+  <div class="footer">VOLLEYBALL TRACKER · 以練習累積實力，以數據看見成長</div>
+</main>
+<script>
+const KEY='volleyballTracker_v1';
+let data=loadData();
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{players:[],records:[]}}catch(e){return{players:[],records:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const $=id=>document.getElementById(id);
+const today=new Date();$('today').textContent=today.toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+$('recordDate').value=today.toISOString().slice(0,10);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='dashboard')drawChart()}));
+$('playerForm').addEventListener('submit',e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name)return;if(data.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){alert('這位球員已經存在！');return}data.players.push({id:Date.now(),name,position:$('position').value});$('playerForm').reset();save()});
+$('recordForm').addEventListener('submit',e=>{e.preventDefault();if(!data.players.length){alert('請先到「球員管理」新增球員。');return}const score=Number($('score').value);if(!Number.isFinite(score)||score<0||score>100){alert('分數請輸入 0 到 100 之間的數字。');return}data.records.push({id:Date.now(),date:$('recordDate').value,playerId:Number($('recordPlayer').value),skill:$('skill').value,score,memo:$('memo').value.trim()});$('recordForm').reset();$('recordDate').value=today.toISOString().slice(0,10);save();alert('訓練紀錄已儲存！')});
+function playerName(id){return data.players.find(p=>p.id===id)?.name||'已刪除球員'}
+function avg(arr){return arr.length?(arr.reduce((s,r)=>s+r.score,0)/arr.length):null}
+function fmt(v){return v===null?'—':v.toFixed(1)}
+function table(records,withAction=false){if(!records.length)return '<div class="empty">目前還沒有資料，新增資料後就會顯示在這裡。</div>';return `<table><thead><tr><th>日期</th><th>球員</th><th>項目</th><th>分數</th><th>備註</th>${withAction?'<th>操作</th>':''}</tr></thead><tbody>${records.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(playerName(r.playerId))}</td><td><span class="tag">${esc(r.skill)}</span></td><td>${r.score}</td><td>${esc(r.memo||'—')}</td>${withAction?`<td><button class="btn danger" onclick="deleteRecord(${r.id})">刪除</button></td>`:''}</tr>`).join('')}</tbody></table>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function deleteRecord(id){if(confirm('確定要刪除這筆訓練紀錄嗎？')){data.records=data.records.filter(r=>r.id!==id);save()}}
+function deletePlayer(id){const used=data.records.some(r=>r.playerId===id);if(used){alert('這位球員已有訓練紀錄，請先刪除相關紀錄，再刪除球員。');return}if(confirm('確定刪除此球員？')){data.players=data.players.filter(p=>p.id!==id);save()}}
+function bars(target,skills){$(target).innerHTML=skills.map(s=>{const a=avg(data.records.filter(r=>r.skill===s));return `<div><div class="bar-head"><span>${s}</span><b>${a===null?'尚無資料':a.toFixed(1)+' 分'}</b></div><div class="track"><div class="fill" style="width:${a||0}%"></div></div></div>`}).join('')}
+const skills=['發球','接球','攻擊','舉球','攔網','體能'];
+function render(){
+  $('statRecords').textContent=data.records.length;$('statPlayers').textContent=data.players.length;$('statAverage').textContent=fmt(avg(data.records));const ym=today.toISOString().slice(0,7);$('statMonth').textContent=data.records.filter(r=>r.date.startsWith(ym)).length;
+  $('recordPlayer').innerHTML=data.players.length?data.players.map(p=>`<option value="${p.id}">${esc(p.name)}（${esc(p.position)}）</option>`).join(''):'<option value="">請先新增球員</option>';
+  $('playerCount').textContent=data.players.length+' 位球員';
+  $('playerTable').innerHTML=data.players.length?`<table><thead><tr><th>姓名</th><th>位置</th><th>訓練紀錄</th><th>操作</th></tr></thead><tbody>${data.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.position)}</td><td>${data.records.filter(r=>r.playerId===p.id).length} 筆</td><td><button class="btn danger" onclick="deletePlayer(${p.id})">刪除</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">尚未新增球員。</div>';
+  const sorted=[...data.records].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);$('historyTable').innerHTML=table(sorted,true);$('recentTable').innerHTML=table(sorted.slice(0,5));
+  bars('skillBars',skills);bars('analysisBars',skills);
+  [['avgServe','發球'],['avgReceive','接球'],['avgAttack','攻擊'],['avgSet','舉球']].forEach(([id,s])=>$(id).textContent=fmt(avg(data.records.filter(r=>r.skill===s))));
+  drawChart();
+}
+function drawChart(){const c=$('recentChart');if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const list=[...data.records].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).slice(-7);const pad={l:30,r:12,t:16,b:32};ctx.strokeStyle='#244467';ctx.fillStyle='#91aac4';ctx.font='11px sans-serif';for(let v=0;v<=100;v+=25){let y=pad.t+(100-v)/100*(h-pad.t-pad.b);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(v,pad.l-25,y+4)}if(!list.length){ctx.fillStyle='#9ab0c9';ctx.textAlign='center';ctx.font='13px sans-serif';ctx.fillText('新增訓練紀錄後，即可查看表現趨勢',w/2,h/2);return}const cw=(w-pad.l-pad.r)/Math.max(list.length,1);list.forEach((r,i)=>{let x=pad.l+cw*(i+.5),y=pad.t+(100-r.score)/100*(h-pad.t-pad.b);ctx.fillStyle='#39a8ff';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#55e0ef';ctx.textAlign='center';ctx.fillText(r.score,x,y-11);ctx.fillStyle='#9ab0c9';ctx.fillText(r.date.slice(5),x,h-9)});if(list.length>1){ctx.strokeStyle='#55e0ef';ctx.lineWidth=2;ctx.beginPath();list.forEach((r,i)=>{let x=pad.l+cw*(i+.5),y=pad.t+(100-r.score)/100*(h-pad.t-pad.b);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}}
+$('exportBtn').addEventListener('click',()=>{if(!data.records.length){alert('目前沒有可匯出的紀錄。');return}const rows=[['日期','球員','位置','訓練項目','分數','備註'],...data.records.map(r=>[r.date,playerName(r.playerId),data.players.find(p=>p.id===r.playerId)?.position||'',r.skill,r.score,r.memo])];const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='排球訓練紀錄.csv';a.click();URL.revokeObjectURL(url)});
+window.addEventListener('resize',drawChart);
+render();
+</script>
+</body>
+</html>
